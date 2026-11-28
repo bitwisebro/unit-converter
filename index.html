@@ -105,6 +105,7 @@
   </script>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Skip to converter</a>
   <header class="topbar">
     <a href="#" class="brand">
       <span class="brand-mark" aria-hidden="true">
@@ -125,11 +126,15 @@
       <input
         id="quickSearch"
         type="search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="searchResults"
         placeholder="Jump to unit or quantity (psi, MPa, cfm)…  [/]"
         autocomplete="off"
         aria-label="Quick search units and categories"
       />
-      <div id="searchResults" class="search-results" hidden></div>
+      <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
     </div>
 
     <div class="controls">
@@ -173,7 +178,7 @@
       </div>
     </aside>
 
-    <main class="workspace">
+    <main id="mainContent" class="workspace" tabindex="-1">
       <div class="category-header">
         <div>
           <h1 id="categoryTitle">Pressure &amp; Stress</h1>

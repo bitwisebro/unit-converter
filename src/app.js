@@ -120,6 +120,9 @@ function renderSidebar() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `nav-btn${cat.id === state.categoryId ? ' active' : ''}`;
+    if (cat.id === state.categoryId) {
+      btn.setAttribute('aria-current', 'page');
+    }
     btn.innerHTML = `<span>${cat.name}</span><span class="nav-dim">${cat.dimension}</span>`;
     btn.addEventListener('click', () => selectCategory(cat.id));
     li.appendChild(btn);
@@ -153,6 +156,7 @@ function renderSidebar() {
     rm.type = 'button';
     rm.className = 'pin-remove';
     rm.title = 'Remove pin';
+    rm.setAttribute('aria-label', `Remove pinned pair ${fromU.symbol} to ${toU.symbol}`);
     rm.textContent = '×';
     rm.addEventListener('click', () => {
       state.pins.splice(idx, 1);
@@ -193,6 +197,7 @@ function updatePinButton() {
   );
   els.pinPairBtn.textContent = exists ? 'Pinned' : 'Pin Pair';
   els.pinPairBtn.classList.toggle('pinned', exists);
+  els.pinPairBtn.setAttribute('aria-pressed', String(exists));
 }
 
 function renderConversions(skipOutputUpdate = false) {
@@ -303,10 +308,44 @@ function selectCategory(categoryId) {
 }
 
 // Quick search across all categories & units
+let searchMatches = [];
+let activeSearchIndex = -1;
+
+function closeSearch() {
+  els.searchResults.hidden = true;
+  els.quickSearch.setAttribute('aria-expanded', 'false');
+  els.quickSearch.removeAttribute('aria-activedescendant');
+  activeSearchIndex = -1;
+}
+
+function updateActiveSearchItem(nextIndex) {
+  const items = els.searchResults.querySelectorAll('.search-item[role="option"]');
+  if (items.length === 0) return;
+
+  activeSearchIndex = ((nextIndex % items.length) + items.length) % items.length;
+  items.forEach((item, idx) => {
+    const isActive = idx === activeSearchIndex;
+    item.classList.toggle('active', isActive);
+    item.setAttribute('aria-selected', String(isActive));
+    if (isActive) {
+      els.quickSearch.setAttribute('aria-activedescendant', item.id);
+      item.scrollIntoView({ block: 'nearest' });
+    }
+  });
+}
+
+function selectSearchMatch(match) {
+  if (!match) return;
+  match.action();
+  els.quickSearch.value = '';
+  closeSearch();
+}
+
 function handleSearch(query) {
   const q = query.trim().toLowerCase();
   if (!q) {
-    els.searchResults.hidden = true;
+    searchMatches = [];
+    closeSearch();
     return;
   }
 
@@ -341,25 +380,31 @@ function handleSearch(query) {
     }
   }
 
+  searchMatches = matches.slice(0, 12);
+  activeSearchIndex = -1;
   els.searchResults.innerHTML = '';
-  if (matches.length === 0) {
+
+  if (searchMatches.length === 0) {
     els.searchResults.innerHTML =
-      '<div class="search-item"><span>No matching units</span></div>';
+      '<div class="search-item" role="status"><span>No matching units</span></div>';
+    els.quickSearch.removeAttribute('aria-activedescendant');
   } else {
-    for (const m of matches.slice(0, 12)) {
+    searchMatches.forEach((m, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
+      btn.id = `search-opt-${idx}`;
       btn.className = 'search-item';
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', 'false');
       btn.innerHTML = `<span>${m.label}</span><span class="search-item-meta">${m.meta}</span>`;
-      btn.addEventListener('click', () => {
-        m.action();
-        els.quickSearch.value = '';
-        els.searchResults.hidden = true;
-      });
+      btn.addEventListener('mouseenter', () => updateActiveSearchItem(idx));
+      btn.addEventListener('click', () => selectSearchMatch(m));
       els.searchResults.appendChild(btn);
-    }
+    });
+    updateActiveSearchItem(0);
   }
   els.searchResults.hidden = false;
+  els.quickSearch.setAttribute('aria-expanded', 'true');
 }
 
 // Event Listeners
@@ -463,19 +508,61 @@ els.themeToggle.addEventListener('click', () => {
 
 els.quickSearch.addEventListener('input', (e) => handleSearch(e.target.value));
 
+els.quickSearch.addEventListener('keydown', (e) => {
+  if (els.searchResults.hidden || searchMatches.length === 0) {
+    if (e.key === 'Escape') {
+      closeSearch();
+      els.quickSearch.blur();
+    }
+    return;
+  }
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    updateActiveSearchItem(activeSearchIndex + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    updateActiveSearchItem(activeSearchIndex - 1);
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    updateActiveSearchItem(0);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    updateActiveSearchItem(searchMatches.length - 1);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    const target = searchMatches[activeSearchIndex >= 0 ? activeSearchIndex : 0];
+    selectSearchMatch(target);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeSearch();
+    els.quickSearch.blur();
+  }
+});
+
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.search-wrap')) {
-    els.searchResults.hidden = true;
+    closeSearch();
   }
 });
 
 document.addEventListener('keydown', (e) => {
-  if ((e.key === '/' && document.activeElement.tagName !== 'INPUT') || (e.ctrlKey && e.key.toLowerCase() === 'k')) {
+  const tag = document.activeElement?.tagName;
+  const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  if ((e.key === '/' && !isTyping) || (e.ctrlKey && e.key.toLowerCase() === 'k')) {
     e.preventDefault();
     els.quickSearch.focus();
     els.quickSearch.select();
+    if (e.key === '/') {
+      requestAnimationFrame(() => {
+        if (els.quickSearch.value === '/') {
+          els.quickSearch.value = '';
+          closeSearch();
+        }
+      });
+    }
   } else if (e.key === 'Escape') {
-    els.searchResults.hidden = true;
+    closeSearch();
     els.quickSearch.blur();
   }
 });
