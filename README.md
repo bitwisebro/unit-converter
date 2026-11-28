@@ -1,6 +1,7 @@
 # EngUnit — Precision Engineering Unit Converter
 
-**Live App**: https://bitwisebro.github.io/eng-unit-converter/
+**Live App**: https://bitwisebro.github.io/eng-unit-converter/  
+**Author Portfolio**: https://bitwisebro.github.io/
 
 A fast, zero-dependency engineering unit converter built on **exact NIST and 2019 SI constants**. Designed for mechanical, civil, aerospace, electrical, and chemical engineers.
 
