@@ -1,0 +1,20 @@
+# EngUnit — Precision Engineering Unit Converter
+
+> A free, zero-dependency, client-side web application for engineers to convert physical quantities using exact NIST and 2019 SI constants, inline mathematical expressions, and true 10^3n engineering notation.
+
+- **Live URL**: https://bitwisebro.github.io/eng-unit-converter/
+- **Source Code**: https://github.com/bitwisebro/eng-unit-converter
+- **Target Audience**: Mechanical, Civil, Structural, Aerospace, Electrical, Chemical, and Systems Engineers.
+
+## Core Capabilities
+- **16 Engineering Quantities**: Length, Mass, Force, Pressure & Stress, Torque & Moment, Energy & Work, Power, Temperature (affine), Velocity, Volumetric Flow, Density, Area, Volume, Angle, Frequency & Angular Velocity, and Digital Storage (SI & IEC).
+- **Exact NIST / SI 2019 Constants**:
+  - `1 in = 0.0254 m` (exact)
+  - `1 lbm = 0.45359237 kg` (exact)
+  - `g0 = 9.80665 m/s^2` (standard gravity, exact)
+  - `1 atm = 101325 Pa` (exact)
+  - `1 eV = 1.602176634e-19 J` (2019 SI exact)
+- **Inline Math Expression Parser**: Safely evaluates `+`, `-`, `*`, `/`, `^`, parentheses, scientific notation (`1.5e-3`), and constants (`pi`, `e`, `g0`, `c`) without `eval()`.
+- **Engineering & Scientific Notation**: Toggle between `Auto`, `Eng (10^3n)` (exponents constrained to multiples of 3 to match SI prefixes), and `Sci (e)` with 4 to 12 significant figures.
+- **All-Units Reference Grid**: Displays simultaneous conversions across every unit in the active quantity with one-click copy.
+- **Privacy-First**: 100% client-side execution; no cookies, no tracking, no server calls. Pinned pairs and preferences are stored only in `localStorage`.

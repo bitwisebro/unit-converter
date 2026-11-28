@@ -3,10 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EngUnit — Engineering Unit Converter</title>
-  <meta name="description" content="High-precision unit converter built for engineers. Supports expressions, scientific & engineering notation, NIST/SI constants, and all-unit comparison." />
+  <title>EngUnit — Precision Engineering Unit Converter (NIST / SI)</title>
+  <meta name="description" content="Free, high-precision engineering unit converter built on NIST and SI 2019 constants. Convert pressure (MPa, psi, bar), torque (N·m, lbf·ft), flow (CFM, GPM, LPM), force, energy, power, and temperature with math expressions and 10³ⁿ engineering notation." />
+  <meta name="keywords" content="engineering unit converter, NIST unit conversion, MPa to psi, Nm to lbf ft, CFM to GPM, scientific notation converter, engineering notation 10^3n, SI units calculator, mechanical engineering converter" />
+  <meta name="author" content="bitwisebro" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="canonical" href="https://bitwisebro.github.io/eng-unit-converter/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EngUnit" />
+  <meta property="og:title" content="EngUnit — Precision Engineering Unit Converter (NIST / SI)" />
+  <meta property="og:description" content="High-precision unit converter for mechanical, civil, aerospace, and electrical engineers. Supports math expressions, 10³ⁿ engineering notation, and all-unit comparison." />
+  <meta property="og:url" content="https://bitwisebro.github.io/eng-unit-converter/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="EngUnit — Precision Engineering Unit Converter" />
+  <meta name="twitter:description" content="Convert MPa to psi, N·m to lbf·ft, CFM to GPM, and 16 engineering quantities with NIST/SI exact constants, math expressions, and 10³ⁿ notation." />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M7 11h18M7 21h18M12 7l-5 4 5 4M20 17l5 4-5 4' stroke='%2338bdf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data for Search Engines & AI Assistants -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EngUnit — Engineering Unit Converter",
+    "url": "https://bitwisebro.github.io/eng-unit-converter/",
+    "description": "A zero-dependency, browser-based unit converter designed for engineers, using exact NIST and SI 2019 conversion constants with inline math expression evaluation and engineering (10^3n) notation.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "16 engineering quantity categories including Pressure & Stress, Torque, Force, Volumetric Flow, Energy, Power, Density, and Temperature",
+      "Exact NIST and SI 2019 conversion factors",
+      "Inline math expression evaluator supporting +, -, *, /, ^, parentheses, pi, e, g0, and c",
+      "Auto, Engineering (10^3n), and Scientific notation with 4 to 12 significant figures",
+      "Simultaneous all-units comparison grid with one-click copy",
+      "Quick search (Ctrl+K or /) and localStorage pinned unit pairs",
+      "100% client-side execution with no tracking or data collection"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "bitwisebro",
+      "url": "https://github.com/bitwisebro"
+    },
+    "codeRepository": "https://github.com/bitwisebro/eng-unit-converter"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate are EngUnit's unit conversion factors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "EngUnit derives all conversions through canonical SI base units using exact NIST and 2019 SI definitions, including 1 in = 0.0254 m, 1 lbm = 0.45359237 kg, standard gravity g0 = 9.80665 m/s², 1 atm = 101325 Pa, and 1 eV = 1.602176634e-19 J."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Engineering notation and Scientific notation in EngUnit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Scientific notation (Sci) normalizes numbers to one digit before the decimal point (e.g. 6.28319e6), whereas Engineering notation (Eng) constrains exponents to multiples of 3 (10^3n, such as 6.28319 × 10⁶ or 911.299 × 10⁻³) so values align directly with SI prefixes like kilo, mega, milli, and micro."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I type math expressions into the converter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. EngUnit includes a safe recursive-descent expression parser that evaluates +, -, *, /, ^, parentheses, scientific notation (1.5e-3), and built-in physical constants pi, e, g0 (9.80665), and c (299792458) directly in the input field."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does EngUnit work offline or send data to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All calculations run 100% client-side in your browser with zero external runtime dependencies and no telemetry. Your pinned unit pairs and preferences are stored only in local browser storage."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -55,6 +148,7 @@
       <button id="themeToggle" class="icon-btn" type="button" title="Toggle Dark/Light theme" aria-label="Toggle theme">
         <span id="themeIcon">☀</span>
       </button>
+      <a href="#about" class="about-link">About</a>
     </div>
   </header>
 
@@ -139,6 +233,57 @@
           <span class="section-hint">Click any value to copy • Click unit to set target</span>
         </div>
         <div id="allUnitsGrid" class="all-units-grid"></div>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-heading">
+        <h2 id="about-heading">About EngUnit</h2>
+        <p class="about-lead">
+          <strong>EngUnit</strong> is a free, zero-dependency unit converter built specifically for mechanical, civil, aerospace, electrical, and chemical engineers. Every conversion routes through canonical SI base units using exact NIST and 2019 SI definitions, with instant all-unit comparison, inline math expressions, and true <code>10³ⁿ</code> engineering notation.
+        </p>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>NIST &amp; SI Exact Standards</h3>
+            <p>No rounded lookup tables. Core constants are defined exactly: <code>1 in = 0.0254 m</code>, <code>1 lbm = 0.45359237 kg</code>, <code>g₀ = 9.80665 m/s²</code>, <code>1 atm = 101325 Pa</code>, and <code>1 eV = 1.602176634×10⁻¹⁹ J</code>.</p>
+          </article>
+          <article class="about-card">
+            <h3>Inline Math &amp; Constants</h3>
+            <p>Type calculations directly into the input field using <code>+ - * / ^ ( )</code>, scientific notation (<code>1.5e-3</code>), and physical constants <code>pi</code>, <code>e</code>, <code>g0</code>, and <code>c</code>.</p>
+          </article>
+          <article class="about-card">
+            <h3>16 Engineering Quantities</h3>
+            <p>Covers Length, Mass, Force, Pressure &amp; Stress, Torque &amp; Moment, Energy &amp; Work, Power, Temperature (affine), Velocity, Volumetric Flow, Density, Area, Volume, Angle, Frequency &amp; Angular Velocity, and Digital Storage (SI &amp; IEC).</p>
+          </article>
+          <article class="about-card">
+            <h3>Private &amp; Instant</h3>
+            <p>Runs 100% client-side in your browser with no ads, no analytics, and no server round-trips. Pinned unit pairs and display settings stay in your local browser storage.</p>
+          </article>
+        </div>
+
+        <div class="faq-block">
+          <h3>Frequently Asked Questions</h3>
+          <details open>
+            <summary>How accurate are EngUnit's conversion factors?</summary>
+            <p>EngUnit converts through canonical SI base units using exact NIST and 2019 SI constants (for example, <code>1 psi = 6894.757293168361 Pa</code> derived from <code>lbf / in²</code>) and lets you inspect 4 to 12 significant figures.</p>
+          </details>
+          <details>
+            <summary>What is the difference between Engineering (10³ⁿ) and Scientific notation?</summary>
+            <p>Scientific notation normalizes the mantissa to <code>1 ≤ |m| &lt; 10</code>, while Engineering notation restricts exponents to multiples of 3 (<code>10³ⁿ</code>) so results map directly to SI prefixes (kilo, mega, giga, milli, micro, nano).</p>
+          </details>
+          <details>
+            <summary>How are Temperature conversions handled?</summary>
+            <p>Temperature scales (°C, K, °F, °R) are affine rather than proportional, so EngUnit converts via exact offset functions through Kelvin and notes when a scale is non-proportional.</p>
+          </details>
+        </div>
+
+        <footer class="about-footer">
+          <span>EngUnit • Open Source Engineering Utility</span>
+          <span>
+            <a href="https://github.com/bitwisebro/eng-unit-converter" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            ·
+            <a href="llms.txt">llms.txt</a>
+          </span>
+        </footer>
       </section>
     </main>
   </div>
