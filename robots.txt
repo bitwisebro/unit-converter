@@ -16,4 +16,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://bitwisebro.github.io/eng-unit-converter/sitemap.xml
+Sitemap: https://bitwisebro.github.io/unit-converter/sitemap.xml

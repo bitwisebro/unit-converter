@@ -1,10 +1,10 @@
-# EngUnit — Precision Engineering Unit Converter
+# Unit Converter — Engineering Edition
 
 > A free, zero-dependency, client-side web application for engineers to convert physical quantities using exact NIST and 2019 SI constants, inline mathematical expressions, and true 10^3n engineering notation.
 
-- **Live URL**: https://bitwisebro.github.io/eng-unit-converter/
+- **Live URL**: https://bitwisebro.github.io/unit-converter/
 - **Author / Portfolio**: https://bitwisebro.github.io/
-- **Source Code**: https://github.com/bitwisebro/eng-unit-converter
+- **Source Code**: https://github.com/bitwisebro/unit-converter
 - **Target Audience**: Mechanical, Civil, Structural, Aerospace, Electrical, Chemical, and Systems Engineers.
 
 ## Core Capabilities
