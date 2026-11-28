@@ -34,6 +34,7 @@ const els = {
   toUnit: document.getElementById('toUnit'),
   swapBtn: document.getElementById('swapBtn'),
   copyMainBtn: document.getElementById('copyMainBtn'),
+  shareLinkBtn: document.getElementById('shareLinkBtn'),
   pinPairBtn: document.getElementById('pinPairBtn'),
   factorBanner: document.getElementById('factorBanner'),
   allUnitsGrid: document.getElementById('allUnitsGrid'),
@@ -54,6 +55,21 @@ function loadState() {
     }
   } catch {
     // ignore storage errors
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat');
+  const from = params.get('from');
+  const to = params.get('to');
+  const v = params.get('v');
+  if (cat && CATEGORIES.some((c) => c.id === cat)) {
+    state.categoryId = cat;
+    const catObj = getCategory();
+    if (from && catObj.units.some((u) => u.id === from)) state.fromUnit = from;
+    if (to && catObj.units.some((u) => u.id === to)) state.toUnit = to;
+  }
+  if (v !== null && v.trim() !== '') {
+    state.inputRaw = v;
   }
 }
 
@@ -89,9 +105,12 @@ async function copyText(text) {
   }
 }
 
+const SUN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+const MOON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
-  els.themeIcon.textContent = state.theme === 'dark' ? '☀' : '☾';
+  els.themeIcon.innerHTML = state.theme === 'dark' ? SUN_SVG : MOON_SVG;
 }
 
 function renderSidebar() {
@@ -172,11 +191,11 @@ function updatePinButton() {
       p.fromUnit === state.fromUnit &&
       p.toUnit === state.toUnit
   );
-  els.pinPairBtn.textContent = exists ? '★ Pinned' : '☆ Pin Pair';
+  els.pinPairBtn.textContent = exists ? 'Pinned' : 'Pin Pair';
   els.pinPairBtn.classList.toggle('pinned', exists);
 }
 
-function renderConversions() {
+function renderConversions(skipOutputUpdate = false) {
   const cat = getCategory();
   const evaluated = evaluateExpression(state.inputRaw);
   const isExpr =
@@ -194,7 +213,9 @@ function renderConversions() {
   }
 
   const out = convertValue(cat, evaluated, state.fromUnit, state.toUnit);
-  els.outputValue.value = formatNumber(out, state.notation, state.sigFigs);
+  if (!skipOutputUpdate) {
+    els.outputValue.value = formatNumber(out, state.notation, state.sigFigs);
+  }
 
   // Factor banner
   const fromU = cat.units.find((u) => u.id === state.fromUnit);
@@ -346,6 +367,32 @@ els.inputValue.addEventListener('input', (e) => {
   state.inputRaw = e.target.value;
   saveState();
   renderConversions();
+});
+
+els.outputValue.addEventListener('input', (e) => {
+  const cat = getCategory();
+  const revVal = evaluateExpression(e.target.value);
+  if (Number.isFinite(revVal)) {
+    const fromVal = convertValue(cat, revVal, state.toUnit, state.fromUnit);
+    const formattedFrom = formatNumber(fromVal, state.notation, state.sigFigs);
+    state.inputRaw = String(Number(fromVal.toPrecision(12)));
+    els.inputValue.value = formattedFrom;
+    saveState();
+    renderConversions(true);
+  } else {
+    els.inputValue.value = '—';
+  }
+});
+
+els.shareLinkBtn.addEventListener('click', () => {
+  const url = new URL(window.location.href);
+  url.searchParams.set('cat', state.categoryId);
+  url.searchParams.set('from', state.fromUnit);
+  url.searchParams.set('to', state.toUnit);
+  url.searchParams.set('v', state.inputRaw);
+  url.hash = '';
+  window.history.replaceState({}, '', url);
+  copyText(url.toString());
 });
 
 els.fromUnit.addEventListener('change', (e) => {

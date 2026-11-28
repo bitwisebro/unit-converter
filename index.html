@@ -23,7 +23,10 @@
   <meta name="twitter:title" content="EngUnit — Precision Engineering Unit Converter" />
   <meta name="twitter:description" content="Convert MPa to psi, N·m to lbf·ft, CFM to GPM, and 16 engineering quantities with NIST/SI exact constants, math expressions, and 10³ⁿ notation." />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M7 11h18M7 21h18M12 7l-5 4 5 4M20 17l5 4-5 4' stroke='%2338bdf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Cpath d='M7 11h18M7 21h18M12 7l-5 4 5 4M20 17l5 4-5 4' stroke='%234c8dff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Structured Data for Search Engines & AI Assistants -->
@@ -103,21 +106,26 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 8h16M4 16h16M8 4l-4 4 4 4M16 12l4 4-4 4"/>
-      </svg>
-      <div>
+    <a href="#" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h16M4 16h16M8 4l-4 4 4 4M16 12l4 4-4 4"/>
+        </svg>
+      </span>
+      <span>
         <span class="brand-title">EngUnit</span>
-        <span class="brand-sub">NIST / SI Precision</span>
-      </div>
-    </div>
+        <span class="brand-sub">NIST / SI-2019</span>
+      </span>
+    </a>
 
     <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
       <input
         id="quickSearch"
         type="search"
-        placeholder="Jump to unit or category (e.g. psi, MPa, cfm, torque)…  [/]"
+        placeholder="Jump to unit or quantity (psi, MPa, cfm)…  [/]"
         autocomplete="off"
         aria-label="Quick search units and categories"
       />
@@ -146,9 +154,9 @@
       </label>
 
       <button id="themeToggle" class="icon-btn" type="button" title="Toggle Dark/Light theme" aria-label="Toggle theme">
-        <span id="themeIcon">☀</span>
+        <span id="themeIcon"></span>
       </button>
-      <a href="#about" class="about-link">About</a>
+      <a href="#about" class="about-link">Reference</a>
     </div>
   </header>
 
@@ -175,9 +183,14 @@
             SI Base: <code id="categoryBase" class="dim-badge">Pa</code>
           </p>
         </div>
-        <button id="pinPairBtn" class="btn-secondary" type="button" title="Pin current unit pair">
-          ☆ Pin Pair
-        </button>
+        <div class="header-actions">
+          <button id="shareLinkBtn" class="btn-secondary" type="button" title="Copy direct link to this conversion">
+            Share Link
+          </button>
+          <button id="pinPairBtn" class="btn-secondary" type="button" title="Pin current unit pair">
+            Pin Pair
+          </button>
+        </div>
       </div>
 
       <section class="converter-card" aria-label="Primary converter">
@@ -186,7 +199,7 @@
             <div class="io-label-row">
               <label for="inputValue">From</label>
               <span id="exprHint" class="expr-hint" title="Supports +, -, *, /, ^, (), pi, e, g0, c">
-                Supports math: <code>2*pi</code>, <code>1.5e-3</code>, <code>g0*10</code>
+                Math: <code>2*pi</code>, <code>1.5e-3</code>, <code>g0*10</code>
               </span>
             </div>
             <div class="io-input-group">
@@ -204,20 +217,23 @@
           </div>
 
           <button id="swapBtn" class="swap-btn" type="button" title="Swap units" aria-label="Swap from and to units">
-            ⇄
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>
+            </svg>
           </button>
 
           <div class="io-box">
             <div class="io-label-row">
-              <label for="outputValue">To</label>
+              <label for="outputValue">To (editable)</label>
               <button id="copyMainBtn" class="copy-pill" type="button">Copy</button>
             </div>
             <div class="io-input-group">
               <input
                 id="outputValue"
                 type="text"
-                readonly
-                aria-label="Converted output value"
+                inputmode="decimal"
+                spellcheck="false"
+                aria-label="Converted output value (editable for reverse conversion)"
               />
               <select id="toUnit" aria-label="To unit"></select>
             </div>
@@ -236,43 +252,51 @@
       </section>
 
       <section id="about" class="about-section" aria-labelledby="about-heading">
-        <h2 id="about-heading">About EngUnit</h2>
+        <h2 id="about-heading">Reference &amp; Methodology</h2>
         <p class="about-lead">
-          <strong>EngUnit</strong> is a free, zero-dependency unit converter built specifically for mechanical, civil, aerospace, electrical, and chemical engineers. Every conversion routes through canonical SI base units using exact NIST and 2019 SI definitions, with instant all-unit comparison, inline math expressions, and true <code>10³ⁿ</code> engineering notation.
+          <strong>EngUnit</strong> routes every conversion through canonical SI base units using exact NIST and 2019 SI definitions. Calculations execute client-side with zero external runtime dependencies, supporting bidirectional input, inline math expressions, and <code>10³ⁿ</code> engineering notation.
         </p>
 
-        <div class="about-grid">
-          <article class="about-card">
-            <h3>NIST &amp; SI Exact Standards</h3>
-            <p>No rounded lookup tables. Core constants are defined exactly: <code>1 in = 0.0254 m</code>, <code>1 lbm = 0.45359237 kg</code>, <code>g₀ = 9.80665 m/s²</code>, <code>1 atm = 101325 Pa</code>, and <code>1 eV = 1.602176634×10⁻¹⁹ J</code>.</p>
-          </article>
-          <article class="about-card">
-            <h3>Inline Math &amp; Constants</h3>
-            <p>Type calculations directly into the input field using <code>+ - * / ^ ( )</code>, scientific notation (<code>1.5e-3</code>), and physical constants <code>pi</code>, <code>e</code>, <code>g0</code>, and <code>c</code>.</p>
-          </article>
-          <article class="about-card">
-            <h3>16 Engineering Quantities</h3>
-            <p>Covers Length, Mass, Force, Pressure &amp; Stress, Torque &amp; Moment, Energy &amp; Work, Power, Temperature (affine), Velocity, Volumetric Flow, Density, Area, Volume, Angle, Frequency &amp; Angular Velocity, and Digital Storage (SI &amp; IEC).</p>
-          </article>
-          <article class="about-card">
-            <h3>Private &amp; Instant</h3>
-            <p>Runs 100% client-side in your browser with no ads, no analytics, and no server round-trips. Pinned unit pairs and display settings stay in your local browser storage.</p>
-          </article>
+        <div class="spec-columns">
+          <div class="spec-panel">
+            <h3>Exact Base Constants</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>International Inch</th><td><code>1 in = 0.0254 m</code></td></tr>
+                <tr><th>Avoirdupois Pound</th><td><code>1 lbm = 0.45359237 kg</code></td></tr>
+                <tr><th>Standard Gravity (g₀)</th><td><code>9.80665 m/s²</code></td></tr>
+                <tr><th>Standard Atmosphere</th><td><code>1 atm = 101325 Pa</code></td></tr>
+                <tr><th>Electronvolt (2019 SI)</th><td><code>1 eV = 1.602176634×10⁻¹⁹ J</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-panel">
+            <h3>Expression Parser &amp; Shortcuts</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Operators</th><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>^</code> <code>( )</code></td></tr>
+                <tr><th>Built-in Constants</th><td><code>pi</code>, <code>e</code>, <code>g0</code>, <code>c</code></td></tr>
+                <tr><th>Quick Search</th><td><code>/</code> or <code>Ctrl+K</code></td></tr>
+                <tr><th>URL Parameters</th><td><code>?cat=pressure&amp;from=MPa&amp;to=psi&amp;v=10</code></td></tr>
+                <tr><th>Storage</th><td><code>localStorage</code> only (no telemetry)</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="faq-block">
-          <h3>Frequently Asked Questions</h3>
-          <details open>
+          <details>
             <summary>How accurate are EngUnit's conversion factors?</summary>
-            <p>EngUnit converts through canonical SI base units using exact NIST and 2019 SI constants (for example, <code>1 psi = 6894.757293168361 Pa</code> derived from <code>lbf / in²</code>) and lets you inspect 4 to 12 significant figures.</p>
+            <p>All linear units derive from exact SI definitions (for example, <code>1 psi = 6894.757293168361 Pa</code> computed directly from <code>lbf / in²</code>) and display 4 to 12 significant figures.</p>
           </details>
           <details>
             <summary>What is the difference between Engineering (10³ⁿ) and Scientific notation?</summary>
-            <p>Scientific notation normalizes the mantissa to <code>1 ≤ |m| &lt; 10</code>, while Engineering notation restricts exponents to multiples of 3 (<code>10³ⁿ</code>) so results map directly to SI prefixes (kilo, mega, giga, milli, micro, nano).</p>
+            <p>Scientific notation normalizes the mantissa to <code>1 ≤ |m| &lt; 10</code>, while Engineering notation restricts exponents to multiples of 3 (<code>10³ⁿ</code>) so results align with SI prefixes (kilo, mega, giga, milli, micro, nano).</p>
           </details>
           <details>
             <summary>How are Temperature conversions handled?</summary>
-            <p>Temperature scales (°C, K, °F, °R) are affine rather than proportional, so EngUnit converts via exact offset functions through Kelvin and notes when a scale is non-proportional.</p>
+            <p>Temperature scales (°C, K, °F, °R) are affine rather than proportional, so EngUnit converts via exact offset functions through Kelvin.</p>
           </details>
         </div>
 
