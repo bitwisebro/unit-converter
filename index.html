@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EngUnit — Engineering Unit Converter</title>
+  <meta name="description" content="High-precision unit converter built for engineers. Supports expressions, scientific & engineering notation, NIST/SI constants, and all-unit comparison." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M7 11h18M7 21h18M12 7l-5 4 5 4M20 17l5 4-5 4' stroke='%2338bdf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8h16M4 16h16M8 4l-4 4 4 4M16 12l4 4-4 4"/>
+      </svg>
+      <div>
+        <span class="brand-title">EngUnit</span>
+        <span class="brand-sub">NIST / SI Precision</span>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        id="quickSearch"
+        type="search"
+        placeholder="Jump to unit or category (e.g. psi, MPa, cfm, torque)…  [/]"
+        autocomplete="off"
+        aria-label="Quick search units and categories"
+      />
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+
+    <div class="controls">
+      <label class="control-group" title="Number formatting mode">
+        <span class="control-label">Format</span>
+        <select id="notationSelect" aria-label="Notation mode">
+          <option value="auto">Auto</option>
+          <option value="eng">Eng (10³ⁿ)</option>
+          <option value="sci">Sci (e)</option>
+        </select>
+      </label>
+
+      <label class="control-group" title="Significant figures">
+        <span class="control-label">Sig Figs</span>
+        <select id="sigFigsSelect" aria-label="Significant figures">
+          <option value="4">4</option>
+          <option value="6" selected>6</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+          <option value="12">12</option>
+        </select>
+      </label>
+
+      <button id="themeToggle" class="icon-btn" type="button" title="Toggle Dark/Light theme" aria-label="Toggle theme">
+        <span id="themeIcon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Unit categories">
+      <div class="sidebar-section" id="pinnedSection" hidden>
+        <div class="sidebar-heading">Pinned Pairs</div>
+        <ul id="pinnedList" class="nav-list"></ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Engineering Quantities</div>
+        <ul id="categoryList" class="nav-list"></ul>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="category-header">
+        <div>
+          <h1 id="categoryTitle">Pressure &amp; Stress</h1>
+          <p class="category-meta">
+            Dimension: <code id="categoryDim" class="dim-badge">M·L⁻¹·T⁻²</code>
+            <span class="sep">•</span>
+            SI Base: <code id="categoryBase" class="dim-badge">Pa</code>
+          </p>
+        </div>
+        <button id="pinPairBtn" class="btn-secondary" type="button" title="Pin current unit pair">
+          ☆ Pin Pair
+        </button>
+      </div>
+
+      <section class="converter-card" aria-label="Primary converter">
+        <div class="io-row">
+          <div class="io-box">
+            <div class="io-label-row">
+              <label for="inputValue">From</label>
+              <span id="exprHint" class="expr-hint" title="Supports +, -, *, /, ^, (), pi, e, g0, c">
+                Supports math: <code>2*pi</code>, <code>1.5e-3</code>, <code>g0*10</code>
+              </span>
+            </div>
+            <div class="io-input-group">
+              <input
+                id="inputValue"
+                type="text"
+                inputmode="decimal"
+                value="1"
+                spellcheck="false"
+                aria-label="Input value or expression"
+              />
+              <select id="fromUnit" aria-label="From unit"></select>
+            </div>
+            <div id="evalPreview" class="eval-preview" hidden></div>
+          </div>
+
+          <button id="swapBtn" class="swap-btn" type="button" title="Swap units" aria-label="Swap from and to units">
+            ⇄
+          </button>
+
+          <div class="io-box">
+            <div class="io-label-row">
+              <label for="outputValue">To</label>
+              <button id="copyMainBtn" class="copy-pill" type="button">Copy</button>
+            </div>
+            <div class="io-input-group">
+              <input
+                id="outputValue"
+                type="text"
+                readonly
+                aria-label="Converted output value"
+              />
+              <select id="toUnit" aria-label="To unit"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="factorBanner" class="factor-banner"></div>
+      </section>
+
+      <section class="all-units-section" aria-label="All units in category">
+        <div class="section-header">
+          <h2>All <span id="allUnitsTitle">Pressure &amp; Stress</span> Units</h2>
+          <span class="section-hint">Click any value to copy • Click unit to set target</span>
+        </div>
+        <div id="allUnitsGrid" class="all-units-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
